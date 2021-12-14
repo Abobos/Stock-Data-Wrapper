@@ -18,9 +18,9 @@
   },
   "scripts": {
     "prebuild": "rm -rf build",
-    "build": "tsc --build tsconfig.json",
-    "start": "node build/server.js",
-    "start:dev": "nodemon --exec \"npm run build && npm run start\" --watch src --ext ts",
+    "build": "node init && tsc --build tsconfig.json",
+    "start": "node init && node build/server.js",
+    "start:dev": "node init && nodemon --exec \"npm run build && npm run start\" --watch src --ext ts",
     "db:migrate": "ts-node -- src/migrations/tables.ts",
     "db:migrate-prod": "node build/migrations/tables.js",
     "test": "jest --runInBand --forceExit"
